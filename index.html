@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal de la Sainte Inquisition</title>
+    <!-- On importe une police médiévale depuis Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a0f05;
+            background-image: radial-gradient(circle, #331e0a 0%, #1a0f05 100%);
+            color: #4a2c00;
+            font-family: 'MedievalSharp', cursive, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .parchment {
+            background: #f4ecd8;
+            background-image: url('https://www.transparenttextures.com/patterns/parchment.png');
+            border: 10px double #8b5a2b;
+            border-radius: 5px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            text-align: center;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-top: 0;
+            color: #800000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            border-bottom: 2px dashed #8b5a2b;
+            padding-bottom: 15px;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #8b5a2b;
+            color: #f4ecd8;
+            border: 2px solid #5c3a21;
+            border-radius: 4px;
+            font-family: 'MedievalSharp', cursive, serif;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background: #800000;
+            border-color: #4a0000;
+            transform: scale(1.02);
+        }
+        .hidden {
+            display: none;
+        }
+        .verdict {
+            color: #800000;
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .stamp {
+            border: 5px solid #800000;
+            color: #800000;
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            transform: rotate(-10deg);
+            margin-top: 20px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="parchment">
+    <!-- ÉCRAN D'ACCUEIL -->
+    <div id="start-screen">
+        <h1>Sainte Inquisition</h1>
+        <p>Oyez, sujet du Royaume ! Par décret de notre bon Roy et du Grand Inquisiteur, vous devez soumettre votre âme au test de pureté afin de déceler toute trace d'hérésie ou de sorcellerie.</p>
+        <p><em>Répondez avec honnêteté, le bûcher chauffe déjà.</em></p>
+        <button class="btn" onclick="startTest()">Commencer l'interrogatoire</button>
+    </div>
+
+    <!-- ÉCRAN DES QUESTIONS -->
+    <div id="quiz-screen" class="hidden">
+        <h1 id="question-title">Question</h1>
+        <p id="question-text">Texte de la question...</p>
+        <div id="answers-container"></div>
+    </div>
+
+    <!-- ÉCRAN DU VERDICT (LE TROLL) -->
+    <div id="result-screen" class="hidden">
+        <h1>Sentence Finale</h1>
+        <div class="verdict">HÉRÉTIQUE !</div>
+        <p id="verdict-reason">Explication de la sentence...</p>
+        <div class="stamp">BÛCHER IMMÉDIAT</div>
+        <button class="btn" style="margin-top: 30px;" onclick="restartTest()">Racheter ses péchés (Recommencer)</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            text: "Combien de fois par an vous lavez-vous ?",
+            answers: [
+                { text: "Jamais ! L'eau est l'élément des sirènes démoniaques.", verdict: "Vous refusez de vous laver ? C'est pour dissimuler l'odeur du soufre qui émane de votre corps d'hérétique !" },
+                { text: "Une fois par lune, pour rester présentable au château.", verdict: "Se laver une fois par lune ? Quelle vanité ! C'est typique d'une sorcière qui cherche à séduire de pauvres paysans." }
+            ]
+        },
+        {
+            text: "Quelle est votre opinion sur les chats noirs ?",
+            answers: [
+                { text: "Ce sont les serviteurs de Satan, je les fuis !", verdict: "Vous fuyez les chats noirs ? C'est que vous craignez qu'ils ne révèlent vos sombres secrets au grand jour !" },
+                { text: "Ils sont très mignons et chassent les rats.", verdict: "Vous hébergez des démons félins sous votre toit ? C'est de la sorcellerie pure et simple !" }
+            ]
+        },
+        {
+            text: "Savez-vous lire et écrire ?",
+            answers: [
+                { text: "Non point, je suis un humble paysan illettré.", verdict: "Vous ne savez pas lire ? C'est suspect, vous refusez volontairement d'étudier les Saintes Écritures pour rester dans les ténèbres !" },
+                { text: "Oui, je maîtrise l'art des parchemins.", verdict: "Vous savez lire ? Sorcellerie ! Seuls les prêtres et les démons possèdent un tel savoir." }
+            ]
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let selectedReasons = [];
+
+    function startTest() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const question = questions[currentQuestionIndex];
+        document.getElementById('question-title').innerText = `Question ${currentQuestionIndex + 1} sur ${questions.length}`;
+        document.getElementById('question-text').innerText = question.text;
+
+        const container = document.getElementById('answers-container');
+        container.innerHTML = '';
+
+        question.answers.forEach(answer => {
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.innerText = answer.text;
+            button.onclick = () => selectAnswer(answer.verdict);
+            container.appendChild(button);
+        });
+    }
+
+    function selectAnswer(verdictText) {
+        selectedReasons.push(verdictText);
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+            showQuestion();
+        } else {
+            showVerdict();
+        }
+    }
+
+    function showVerdict() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        // On prend l'explication de la dernière réponse choisie pour justifier le bûcher
+        const finalReason = selectedReasons[selectedReasons.length - 1];
+        
+        document.getElementById('verdict-reason').innerHTML = `
+            <strong>Le Tribunal a tranché :</strong><br><br>
+            "${finalReason}"<br><br>
+            De plus, votre tête ne revient pas au Grand Inquisiteur et vous avez été surpris à utiliser un 'téléphone magique' pour faire ce test.
+        `;
+    }
+
+    function restartTest() {
+        currentQuestionIndex = 0;
+        selectedReasons = [];
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('start-screen').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
