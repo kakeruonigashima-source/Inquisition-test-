@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tribunal de la Sainte Inquisition</title>
-    <!-- On importe une police médiévale depuis Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
         body {
@@ -102,28 +101,28 @@
 <body>
 
 <div class="parchment">
-    <!-- ÉCRAN D'ACCUEIL -->
+    <!-- ACCUEIL -->
     <div id="start-screen">
         <h1>Sainte Inquisition</h1>
-        <p>Oyez, sujet du Royaume ! Par décret de notre bon Roy et du Grand Inquisiteur, vous devez soumettre votre âme au test de pureté afin de déceler toute trace d'hérésie ou de sorcellerie.</p>
-        <p><em>Répondez avec honnêteté, le bûcher chauffe déjà.</em></p>
-        <button class="btn" onclick="startTest()">Commencer l'interrogatoire</button>
+        <p>Oyez, sujet du Royaume ! Par décret du Grand Inquisiteur, vous devez soumettre votre âme au Grand Test des 23 Vérités afin de prouver que vous n'êtes point un suppôt de Satan.</p>
+        <p><em>Répondez sagement. Le bois pour le bûcher est déjà coupé.</em></p>
+        <button class="btn" onclick="startTest()">Subir l'interrogatoire</button>
     </div>
 
-    <!-- ÉCRAN DES QUESTIONS -->
+    <!-- QUESTIONS -->
     <div id="quiz-screen" class="hidden">
         <h1 id="question-title">Question</h1>
-        <p id="question-text">Texte de la question...</p>
+        <p id="question-text">Texte...</p>
         <div id="answers-container"></div>
     </div>
 
-    <!-- ÉCRAN DU VERDICT (LE TROLL) -->
+    <!-- VERDICT -->
     <div id="result-screen" class="hidden">
         <h1>Sentence Finale</h1>
         <div class="verdict">HÉRÉTIQUE !</div>
-        <p id="verdict-reason">Explication de la sentence...</p>
+        <p id="verdict-reason">Raison...</p>
         <div class="stamp">BÛCHER IMMÉDIAT</div>
-        <button class="btn" style="margin-top: 30px;" onclick="restartTest()">Racheter ses péchés (Recommencer)</button>
+        <button class="btn" style="margin-top: 30px;" onclick="restartTest()">Implorer le pardon (Recommencer)</button>
     </div>
 </div>
 
@@ -133,21 +132,161 @@
             text: "Combien de fois par an vous lavez-vous ?",
             answers: [
                 { text: "Jamais ! L'eau est l'élément des sirènes démoniaques.", verdict: "Vous refusez de vous laver ? C'est pour dissimuler l'odeur du soufre qui émane de votre corps d'hérétique !" },
-                { text: "Une fois par lune, pour rester présentable au château.", verdict: "Se laver une fois par lune ? Quelle vanité ! C'est typique d'une sorcière qui cherche à séduire de pauvres paysans." }
+                { text: "Une fois par lune, au lavoir du village.", verdict: "Se laver une fois par lune ? Quelle vanité ! C'est typique d'une sorcière qui cherche à séduire de pauvres paysans." }
             ]
         },
         {
             text: "Quelle est votre opinion sur les chats noirs ?",
             answers: [
-                { text: "Ce sont les serviteurs de Satan, je les fuis !", verdict: "Vous fuyez les chats noirs ? C'est que vous craignez qu'ils ne révèlent vos sombres secrets au grand jour !" },
+                { text: "Ce sont les serviteurs de Satan, je les fuis !", verdict: "Vous fuyez les chats noirs ? C'est que vous craignez qu'ils ne révèlent vos sombres secrets d'hérétique au grand jour !" },
                 { text: "Ils sont très mignons et chassent les rats.", verdict: "Vous hébergez des démons félins sous votre toit ? C'est de la sorcellerie pure et simple !" }
             ]
         },
         {
             text: "Savez-vous lire et écrire ?",
             answers: [
-                { text: "Non point, je suis un humble paysan illettré.", verdict: "Vous ne savez pas lire ? C'est suspect, vous refusez volontairement d'étudier les Saintes Écritures pour rester dans les ténèbres !" },
-                { text: "Oui, je maîtrise l'art des parchemins.", verdict: "Vous savez lire ? Sorcellerie ! Seuls les prêtres et les démons possèdent un tel savoir." }
+                { text: "Non point, je suis un humble paysan.", verdict: "Vous ne savez pas lire ? C'est suspect, vous refusez volontairement d'étudier les Saintes Écritures pour rester dans les ténèbres !" },
+                { text: "Oui, je maîtrise l'art des parchemins.", verdict: "Vous savez lire ? Sorcellerie ! Seuls les prêtres et les démons possèdent un tel savoir écrit." }
+            ]
+        },
+        {
+            text: "Quelle est votre opinion sur les pommes de terre ?",
+            answers: [
+                { text: "C'est délicieux cuit sous la cendre !", verdict: "Manger des tubercules qui poussent sous terre ? Vous vous nourrissez littéralement dans le domaine d'Hadès et du Malin !" },
+                { text: "Je n'en mange point, cela me répugne.", verdict: "Vous refusez les fruits de la Terre créés par le Seigneur ? Quel affront et quelle ingratitude hérétique !" }
+            ]
+        },
+        {
+            text: "Pesez-vous plus ou moins qu'un canard ?",
+            answers: [
+                { text: "Je pèse bien plus qu'un canard, évidemment !", verdict: "Vous êtes donc anormalement lourd, probablement corrompu par le poids de vos innombrables péchés charnels !" },
+                { text: "Je pèse le même poids qu'un canard.", verdict: "Si vous pesez comme un canard, c'est que vous êtes fait de bois, et donc... vous êtes une SORCIÈRE ! Au bûcher !" }
+            ]
+        },
+        {
+            text: "Votre nez est-il légèrement crochu ?",
+            answers: [
+                { text: "Oui, un peu comme un rapace.", verdict: "Un nez crochu est la preuve physique indiscutable d'un pacte scellé avec les harpies des montagnes !" },
+                { text: "Non, il est parfaitement droit.", verdict: "Un nez trop parfait ? Vous avez utilisé un sortilège d'illusion pour masquer votre véritable visage de démon !" }
+            ]
+        },
+        {
+            text: "Vous arrive-t-il de marcher dans votre sommeil ?",
+            answers: [
+                { text: "Oui, je suis somnambule parfois.", verdict: "Marcher la nuit sans conscience ? Votre corps est alors contrôlé par un esprit frappeur qui vous guide vers le sabbat !" },
+                { text: "Jamais, je dors comme une souche.", verdict: "Un sommeil si lourd ? C'est que vous buvez des potions de pavot interdites préparées par des druides !" }
+            ]
+        },
+        {
+            text: "De quelle main tenez-vous votre épée ou vos outils ?",
+            answers: [
+                { text: "De la main gauche !", verdict: "La main gauche ! La 'Sinistra' ! La main du Diable en personne ! N'en dites pas plus, le verdict est scellé." },
+                { text: "De la main droite, comme tout le monde.", verdict: "Vous l'utilisez de la main droite pour cacher votre nature de gaucher et tromper la vigilance de nos gardes !" }
+            ]
+        },
+        {
+            text: "Quelle est la forme de la Terre selon vous ?",
+            answers: [
+                { text: "Elle est plate comme une galette.", verdict: "Soutenir que le monde est plat ? Vous insinuez que la création divine manque de relief et de grandeur !" },
+                { text: "Elle est ronde comme une pomme.", verdict: "Une Terre ronde ? Et pourquoi pas des hommes qui marchent la tête à l'envers de l'autre côté ? Quelle folie de magicien démoniaque !" }
+            ]
+        },
+        {
+            text: "Combien de vaches possédez-vous ?",
+            answers: [
+                { text: "Aucune, je n'ai pas un sou.", verdict: "Aucune bête ? C'est suspect. Vous avez sûrement sacrifié votre bétail lors d'un rituel de pleine lune." },
+                { text: "J'en possède plusieurs dans mon étable.", verdict: "Tant de richesses ? Vous avez forcément vendu votre âme en échange d'une récolte et d'un bétail anormalement prospères !" }
+            ]
+        },
+        {
+            text: "Pouvez-vous transformer le plomb en or ?",
+            answers: [
+                { text: "Bien sûr que non, c'est impossible.", verdict: "Vous niez les miracles ? Quel manque de foi flagrant envers les pouvoirs mystiques !" },
+                { text: "J'aimerais bien essayer un jour !", verdict: "L'alchimie ! Vous avouez vouloir manipuler les métaux sacrés pour votre propre cupidité occulte !" }
+            ]
+        },
+        {
+            text: "Comment aimez-vous votre soupe ?",
+            answers: [
+                { text: "Bouillante, à la limite de me brûler !", verdict: "Vous aimez la chaleur extrême ? C'est que votre gosier est déjà habitué aux flammes éternelles de l'Enfer !" },
+                { text: "Tiède ou froide.", verdict: "Une foi tiède, une soupe tiède... Le Seigneur vomit les tièdes, et l'Inquisition aussi !" }
+            ]
+        },
+        {
+            text: "De quoi rêvez-vous le plus souvent la nuit ?",
+            answers: [
+                { text: "De dragons, de combats et de gloire.", verdict: "Des visions de bêtes écailleuses crachant le feu ? Vous êtes possédé par des visions de l'Apocalypse !" },
+                { text: "De rien du tout, je ne m'en souviens pas.", verdict: "Un esprit vide la nuit ? C'est que le Malin efface vos souvenirs pour que vous oubliez vos escapades nocturnes !" }
+            ]
+        },
+        {
+            text: "Que faites-vous s'il se met à pleuvoir des grenouilles ?",
+            answers: [
+                { text: "Je les ramasse pour faire une potion ou un repas.", verdict: "Cuisiner des grenouilles tombées du ciel ? C'est le comportement typique d'un nécromancien de marécage !" },
+                { text: "Je cours me cacher à l'église.", verdict: "Fuire les grenouilles ? Vous craignez les plaies d'Égypte parce que vous vous reprochez des crimes innommables !" }
+            ]
+        },
+        {
+            text: "Regardez-vous souvent votre reflet dans le miroir ?",
+            answers: [
+                { text: "Oui, pour ajuster mon chaperon.", verdict: "Quel péché d'orgueil insupportable ! Vous visez la beauté éphémère plutôt que le salut de votre âme." },
+                { text: "Jamais, les miroirs m'indiffèrent.", verdict: "Vous fuyez les miroirs ? C'est parce que vous n'avez pas de reflet, misérable vampire d'outre-tombe !" }
+            ]
+        },
+        {
+            text: "Ajoutez-vous du sel dans vos repas ?",
+            answers: [
+                { text: "Oui, toujours une pincée.", verdict: "Vous utilisez le sel pour purifier vos aliments ? C'est que vous savez qu'ils sont corrompus par vos propres maléfices !" },
+                { text: "Non, je mange sans sel.", verdict: "Le sel est le symbole de la pureté. Refuser le sel, c'est rejeter la protection divine contre la putréfaction !" }
+            ]
+        },
+        {
+            text: "Quel est votre âge, citoyen ?",
+            answers: [
+                { text: "Moins de 30 ans.", verdict: "Si jeune et déjà si perverti par les tentations du monde moderne et de la paresse !" },
+                { text: "Plus de 30 ans.", verdict: "Avoir survécu si longtemps à la peste, à la famine et aux guerres ? C'est de la magie noire médicale, c'est impossible autrement !" }
+            ]
+        },
+        {
+            text: "Avez-vous déjà rêvé que vous voliez dans les airs ?",
+            answers: [
+                { text: "Oui, c'était un rêve magnifique !", verdict: "Voler sans ailes ? C'est la preuve spirituelle que votre esprit participe aux vols de balais nocturnes des sorciers !" },
+                { text: "Non, jamais de la vie.", verdict: "Votre âme est bien trop lourde et clouée au sol par le poids de vos péchés pour espérer s'élever un jour !" }
+            ]
+        },
+        {
+            text: "Aimez-vous danser lors des fêtes du village ?",
+            answers: [
+                { text: "Oui, j'adore gigoter au son du luth !", verdict: "La danse est le mouvement du diable ! Vous vous déhanchez pour célébrer le sabbat sous les yeux des villageois !" },
+                { text: "Non, je reste assis dans mon coin.", verdict: "Vous refusez la joie de la communauté ? Votre cœur est sombre, méprisant et rempli de haine hérétique !" }
+            ]
+        },
+        {
+            text: "Respectez-vous le jeûne le vendredi ?",
+            answers: [
+                { text: "Oui, je ne mange que du poisson.", verdict: "Jeûner avec hypocrisie pour vous faire bien voir du prêtre... Dieu voit à travers votre fausse piété !" },
+                { text: "Non, je mange ce que je trouve.", verdict: "La gourmandise ! Péché capital ! Vous préférez remplir votre panse plutôt que de sauver votre âme !" }
+            ]
+        },
+        {
+            text: "Votre ombre est-elle parfois plus grande que vous ?",
+            answers: [
+                { text: "Oui, quand le soleil se couche.", verdict: "Votre ombre s'étire de façon démesurée... C'est le Diable qui utilise votre silhouette pour s'introduire chez nous !" },
+                { text: "Non, elle reste toujours proportionnée.", verdict: "Vous mentez ! Tout homme a une ombre changeante. Vous essayez de manipuler la physique divine !" }
+            ]
+        },
+        {
+            text: "Que pensez-vous de la musique de barde ?",
+            answers: [
+                { text: "C'est entraînant, ça donne envie de chanter !", verdict: "Les chansons de bardes ne parlent que de débauche et de boissons fortes. Vous encouragez la décadence !" },
+                { text: "C'est du bruit inutile et agaçant.", verdict: "Vous détestez la musique ? Vous n'avez donc aucune harmonie dans votre âme de démon !" }
+            ]
+        },
+        {
+            text: "Possédez-vous un objet étrange qui brille dans le noir ?",
+            answers: [
+                { text: "Oui, une pierre ou un vieux grimoire.", verdict: "Un artéfact luminescent ! Vous cachez des pierres de lune enchantées par des elfes sylvains !" },
+                { text: "Non, rien du tout.", verdict: "Vous mentez. Tout le monde sait que vous cachez une boîte magique (un téléphone) qui émet une lumière bleue démoniaque !" }
             ]
         }
     ];
@@ -193,13 +332,13 @@
         document.getElementById('quiz-screen').classList.add('hidden');
         document.getElementById('result-screen').classList.remove('hidden');
 
-        // On prend l'explication de la dernière réponse choisie pour justifier le bûcher
-        const finalReason = selectedReasons[selectedReasons.length - 1];
+        // On prend aléatoirement une des raisons pour lesquelles ils ont été accusés durant le test
+        const randomReason = selectedReasons[Math.floor(Math.random() * selectedReasons.length)];
         
         document.getElementById('verdict-reason').innerHTML = `
-            <strong>Le Tribunal a tranché :</strong><br><br>
-            "${finalReason}"<br><br>
-            De plus, votre tête ne revient pas au Grand Inquisiteur et vous avez été surpris à utiliser un 'téléphone magique' pour faire ce test.
+            <strong>Le Tribunal de l'Inquisition a jugé vos 23 réponses :</strong><br><br>
+            "${randomReason}"<br><br>
+            De plus, il a été prouvé que vous utilisez une boîte de verre magique et lumineuse (votre téléphone) pour répondre à ce parchemin. Cela confirme votre allégeance aux forces occultes !
         `;
     }
 
@@ -213,3 +352,4 @@
 
 </body>
 </html>
+
